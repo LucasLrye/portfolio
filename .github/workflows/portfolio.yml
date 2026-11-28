@@ -1,0 +1,28 @@
+name: Build Portfolio PDF
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - master
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup Typst
+        uses: typst-community/setup-typst@v5
+
+      - name: Generate PDF
+        run: typst compile main.typ portfolio.pdf
+
+      - name: Upload PDF
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio
+          path: portfolio.pdf
+          if-no-files-found: error
